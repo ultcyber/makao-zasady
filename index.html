@@ -232,7 +232,7 @@ const BASE=[
  {id:'pomakale',t:'Ostatnia karta – mówisz „po makale”',d:'Kładąc ostatnią kartę, mówisz „po makale”. Jeśli nie powiesz – bierzesz 5 kart.',ex:[{pile:'8H'},{p:'Ty',play:['5H'],say:'Po makale!',n:'wygrana'}]}
 ];
 const VARS=[
- {id:'vstart',t:'Karta funkcyjna na start wraca do talii',d:'Jeśli pierwsza odkryta karta jest funkcyjna (2, 3, 4, W, D, K♥, K♠, A), wkłada się ją do talii i odkrywa następną.',ex:[{p:'Start',play:['2D'],bad:1,n:'do talii'},{p:'Start',play:['8C'],n:'od tej zaczynamy'}]},
+ {id:'vstart',t:'Karta funkcyjna na start wraca do talii',d:'Jeśli pierwsza odkryta karta jest funkcyjna (2, 3, 4, J, Q, K♥, K♠, A), wkłada się ją do talii i odkrywa następną.',ex:[{p:'Start',play:['2D'],bad:1,n:'do talii'},{p:'Start',play:['8C'],n:'od tej zaczynamy'}]},
  {id:'v23',t:'Dwójka i trójka w tym samym kolorze się odbijają',d:'Na 2♥ można położyć 3♥ (i odwrotnie). Kara przechodzi dalej i się sumuje.',ex:[{p:P[0],play:['2H']},{p:P[1],play:['3H'],n:'odbija'},{p:P[2],draw:5,n:'bierze 2+3'}]},
  {id:'vschpion',t:'Schodki pionowe',d:'W jednym ruchu kładziesz kolejne wartości w tym samym kolorze, np. 2, 3, 4, 5. Działa ostatnia karta z ciągu.',ex:[{pile:'9S'},{p:P[0],play:['5S','6S','7S','8S'],n:'kolejne piki'}]},
  {id:'vschpoz',t:'Schodki poziome',d:'W jednym ruchu kładziesz kilka kart tej samej wartości w różnych kolorach. Pierwsza musi pasować do stosu.',ex:[{pile:'7H'},{p:P[0],play:['7H','7S','7C'],n:'trzy siódemki'}]},
@@ -256,7 +256,7 @@ const VARS=[
  {id:'v7',t:'Siódemka zmienia kolor',d:'Wariant rumuński: siódemka działa jak as – kładzie się ją na wszystko i zmienia kolor.',tag:'rzadko spotykana',ex:[{pile:'KD'},{p:P[0],play:['7S'],say:'Zmieniam na kier'},{p:P[1],play:['9H']}]}
 ];
 
-const SUIT={H:'♥',D:'♦',S:'♠',C:'♣'},RANK={J:'W',Q:'D',K:'K',A:'A'},VS='︎';
+const SUIT={H:'♥',D:'♦',S:'♠',C:'♣'},RANK={J:'J',Q:'Q',K:'K',A:'A'},VS='︎';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const card=c=>{
