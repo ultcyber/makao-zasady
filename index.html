@@ -119,6 +119,7 @@ button:hover{border-color:var(--mute)}
 .saved{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
 .saved[hidden]{display:none}
 .saved .hint{margin:0}
+.stats-note{margin-top:16px}
 .coffee{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 20px;margin-top:36px;padding-top:24px;border-top:1px solid var(--line);text-align:center}
 .coffee p{margin:0;color:var(--mute)}
 .coffee img{display:block;height:60px;width:217px}
@@ -176,6 +177,7 @@ footer{max-width:960px;margin:auto;padding:0 max(5vw,16px) 40px;font-size:13px;c
       <select id="s-empty"><option value="shuffle">Tasujemy stos (bez górnej karty)</option><option value="stop">Koniec rozdania, liczymy karty</option></select></div>
   </form>
   <div class="bar"><span class="saved" id="saved" hidden><button type="button" id="reset2">Zacznij od nowa</button><span class="hint" id="savedInfo"></span></span><span></span><a class="btn pri" href="#podstawy">Dalej: zasady podstawowe →</a></div>
+  <p class="hint stats-note">Po dojściu do podsumowania zapisujemy anonimowo, które zasady wybraliście (bez imion graczy), żeby sprawdzić, jak najczęściej gra się w Makao.</p>
 </section>
 
 <section class="view" id="v-podstawy">
@@ -286,7 +288,8 @@ const unpack=z=>{const o=JSON.parse(decodeURIComponent(escape(atob(z.replace(/-/
   S.players=o.p||'';S.cards=o.c||'5';S.decks=o.d||'1';S.end=o.e||'first';S.empty=o.m||'shuffle';S.off=Array.isArray(o.o)?o.o:[];S.v={};
   String(o.v||'').split('').forEach((x,i)=>{if(VARS[i]&&x!=='0')S.v[VARS[i].id]=x==='1'});};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-try{const z=new URLSearchParams(location.search).get('z');if(z){unpack(z);history.replaceState(null,'',location.pathname+'#podsumowanie')}else{const l=JSON.parse(localStorage.getItem(KEY)||'null');if(l)S=Object.assign(S,l)}}catch(e){}
+let fromLink=false;
+try{const z=new URLSearchParams(location.search).get('z');if(z){unpack(z);fromLink=true;history.replaceState(null,'',location.pathname+'#podsumowanie')}else{const l=JSON.parse(localStorage.getItem(KEY)||'null');if(l)S=Object.assign(S,l)}}catch(e){}
 
 /* start */
 const fan=$('#fan'),fanCards=['2S','JC','QH','KH','AD'];
@@ -366,6 +369,14 @@ const doReset=()=>{if(!confirm('Wyczyścić wszystkie ustalenia?'))return;
   S={players:'',cards:'5',decks:'1',end:'first',empty:'shuffle',off:[],v:{},cur:0};save();
   for(const[k,id]of Object.entries(fields))document.getElementById(id).value=S[k];renderBase();
   if(location.hash.slice(1)==='start')route();else location.hash='start'};
+/* anonimowe statystyki: jeden zapis na komplet ustaleń; bez imion; nie liczymy cudzych linków */
+const STATS={url:'https://niskvtnntmzdoagxhbhe.supabase.co/rest/v1/rule_choices',key:'sb_publishable_d7X0eveqITASkwcMZdENww_r9A9yP5J'},SKEY='makao-stats-sent';
+const sendStats=()=>{if(fromLink||answered()<VARS.length)return;
+  const body=JSON.stringify({base_disabled:[...S.off].sort(),variations:Object.fromEntries(VARS.map(v=>[v.id,S.v[v.id]])),
+    settings:{cards:S.cards,decks:S.decks,end:S.end,empty:S.empty}});
+  try{if(localStorage.getItem(SKEY)===body)return}catch(e){}
+  fetch(STATS.url,{method:'POST',keepalive:true,headers:{apikey:STATS.key,'Content-Type':'application/json',Prefer:'return=minimal'},body})
+    .then(r=>{if(r.ok)try{localStorage.setItem(SKEY,body)}catch(e){}}).catch(()=>{})};
 $('#reset').addEventListener('click',doReset);$('#reset2').addEventListener('click',doReset);
 const updSaved=()=>{const n=answered(),has=n||S.off.length||S.players||S.cards!=='5'||S.decks!=='1'||S.end!=='first'||S.empty!=='shuffle';
   $('#saved').hidden=!has;$('#savedInfo').textContent=has?`Zapisane ustalenia: ${n} z ${VARS.length} wariacji`:''};
@@ -377,7 +388,7 @@ const route=()=>{let v=location.hash.slice(1);if(!VIEWS.includes(v))v='start';
   VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
   if(v==='start')updSaved();
   if(v==='wariacje'){if(S.cur==null)S.cur=0;renderVar()}
-  if(v==='podsumowanie')renderSum();
+  if(v==='podsumowanie'){renderSum();sendStats()}
   updSteps();window.scrollTo(0,0)};
 window.addEventListener('hashchange',route);route();
 }
