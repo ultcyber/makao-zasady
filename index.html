@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Makao – ustalamy zasady</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE everyday, towarzyski: ustalamy zasady przy stole, bez kłótni
+   IDEA ulotka-instrukcja wkładana do pudełka z kartami + karty rozłożone na stole
+   PICTURE prawdziwe karty (CSS) układane w sekwencje ruchów przy każdej zasadzie; wachlarz kart na starcie
+   COLOUR biel kart, czerwień rewersu #b3122e jako pole dominujące, atrament #16161d, czerwień kier na kartach
+   TYPE DM Serif Display (indeksy kart, tytuły) + Inter
+   LAYOUT pasek z krokami u góry, jedna spokojna kolumna do 960px; na telefonie wszystko w pionie */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121216);--ink:light-dark(#16161d,#ecebf0);--mute:light-dark(#5d5d68,#a5a4b0);--line:light-dark(#e3e1e6,#2c2c35);--panel:light-dark(#f6f4f5,#1b1b21);--red:#b3122e;--red2:#8e0d24;--suit:#c8102e;--ok:light-dark(#11734a,#4fd394);--no:light-dark(#b3122e,#ff7d8f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(26px,3.6vw,36px)}h3{font-size:22px}
+p{margin:.4em 0}
+.top{background:var(--red);background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.06) 0 6px,transparent 6px 12px);color:#fff;padding:18px max(5vw,16px)}
+.top .in{max-width:960px;margin:auto;display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;justify-content:space-between}
+.brand{font-family:"DM Serif Display",Georgia,serif;font-size:24px;color:#fff;text-decoration:none;white-space:nowrap}
+.steps{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.steps a{display:block;padding:8px 14px;border-radius:999px;color:#fff;text-decoration:none;font-size:14px;font-weight:600;border:1.5px solid rgba(255,255,255,.35)}
+.steps a.on{background:#fff;color:var(--red2);border-color:#fff}
+.steps a.dis{opacity:.5;pointer-events:none}
+main{max-width:960px;margin:auto;padding:clamp(24px,4vw,48px) max(5vw,16px) 64px}
+.view{display:none}.view.on{display:block}
+.lead{color:var(--mute);font-size:17px;max-width:62ch}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center;margin-bottom:28px}
+.fan{position:relative;height:230px}
+.fan .card{position:absolute;left:50%;bottom:10px;transform-origin:50% 120%;width:104px;height:150px}
+.fan .card .pip{font-size:52px}.fan .card .ix{font-size:19px}
+@media(prefers-reduced-motion:no-preference){.fan .card{transition:transform .6s cubic-bezier(.2,.8,.2,1)}}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+.form .wide{grid-column:1/-1}
+label.f{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+input[type=text],select{width:100%;font:16px Inter,system-ui,sans-serif;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:46px}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid color-mix(in srgb,var(--red) 60%,transparent);outline-offset:2px}
+.hint{font-size:13px;color:var(--mute);margin-top:4px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-top:28px}
+button,.btn{font:600 16px Inter,system-ui,sans-serif;border-radius:10px;padding:12px 20px;min-height:46px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+button:hover{border-color:var(--mute)}
+.pri{background:var(--red);border-color:var(--red);color:#fff}.pri:hover{background:var(--red2);border-color:var(--red2)}
+.rules{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid var(--line)}
+.rule{border-bottom:1px solid var(--line);padding:16px 0}
+.rule .row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:start}
+.chk{appearance:none;width:28px;height:28px;border:2px solid var(--mute);border-radius:8px;margin:2px 0 0;cursor:pointer;display:grid;place-content:center;background:var(--bg)}
+.chk:checked{background:var(--red);border-color:var(--red)}
+.chk:checked::after{content:"";width:12px;height:7px;border:3px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-2px)}
+.rule h3{font-family:Inter,system-ui,sans-serif;font-size:17px;font-weight:700;letter-spacing:0}
+.rule.off h3,.rule.off .d{color:var(--mute);text-decoration:line-through}
+.d{color:var(--mute);font-size:15px}
+.more{font-size:14px;padding:8px 12px;min-height:40px;white-space:nowrap}
+.ex{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px 6px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px}
+.rule .ex{margin-left:42px}
+.beat{display:flex;flex-direction:column;align-items:center;gap:6px;max-width:150px;text-align:center}
+.who{font-size:13px;font-weight:700;color:var(--mute)}
+.cards{display:flex;align-items:center;min-height:92px}
+.cards .card+.card{margin-left:-22px}
+.cards .back+.back{margin-left:-46px}
+.cap{font-size:13px;line-height:1.35;color:var(--ink)}
+.arr{align-self:center;color:var(--mute);font-size:22px;padding:0 2px;margin-top:-8px}
+.say{background:var(--ink);color:var(--bg);font-weight:700;font-size:13px;padding:4px 10px;border-radius:12px 12px 12px 3px;white-space:nowrap}
+.plus{font-weight:800;color:var(--red);font-size:18px;margin-left:6px;white-space:nowrap}
+.wait{display:grid;place-content:center;width:62px;height:88px;border:2px dashed var(--mute);border-radius:8px;font-size:13px;font-weight:700;color:var(--mute)}
+.beat.bad .cards{position:relative}
+.beat.bad .cards::after{content:"";position:absolute;inset:-4px;background:linear-gradient(45deg,transparent 46%,var(--no) 46% 54%,transparent 54%),linear-gradient(-45deg,transparent 46%,var(--no) 46% 54%,transparent 54%);opacity:.85}
+.beat.bad .cap{color:var(--no);font-weight:600}
+.card{position:relative;display:inline-block;width:62px;height:88px;background:#fff;border:1px solid #cfcbd2;border-radius:8px;box-shadow:0 1px 0 rgba(0,0,0,.08),2px 3px 0 rgba(0,0,0,.06);color:#16161d;font-family:"DM Serif Display",Georgia,serif;flex:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.card.red{color:var(--suit)}
+.card .ix{position:absolute;top:4px;left:6px;font-size:14px;line-height:.95;text-align:center}
+.card .ix.rot{top:auto;left:auto;bottom:4px;right:6px;transform:rotate(180deg)}
+.card .pip{position:absolute;inset:0;display:grid;place-content:center;font-size:32px}
+.card.back{background:var(--red);background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.22) 0 3px,transparent 3px 7px),repeating-linear-gradient(-45deg,rgba(255,255,255,.22) 0 3px,transparent 3px 7px);border:4px solid #fff;outline:1px solid #cfcbd2}
+.card.joker{color:#16161d}
+.card.joker b{position:absolute;top:6px;left:5px;writing-mode:vertical-rl;font:800 10px Inter,sans-serif;letter-spacing:.06em}
+.card.joker .pip{color:var(--suit);font-size:30px}
+.card.hl{box-shadow:0 0 0 3px #f2b705,2px 3px 0 rgba(0,0,0,.06)}
+.prog{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 22px}
+.prog button{width:34px;height:34px;min-height:0;padding:0;justify-content:center;font-size:13px;border-radius:8px}
+.prog button.y{background:var(--ok);border-color:var(--ok);color:#fff}
+.prog button.n{background:var(--no);border-color:var(--no);color:#fff}
+.prog button.cur{outline:3px solid var(--ink);outline-offset:2px}
+.vcard{border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,32px);background:var(--bg);box-shadow:0 1px 0 var(--line)}
+.vcard .num{font-size:14px;font-weight:600;color:var(--mute)}
+.vcard h2{margin:6px 0 8px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mute);margin-left:6px;vertical-align:middle}
+.vote{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.vote button{justify-content:center;font-size:18px;min-height:60px}
+.vote button:disabled{opacity:.4;cursor:not-allowed;pointer-events:none}
+.vote .yes.sel,.vote .yes:hover{background:var(--ok);border-color:var(--ok);color:#fff}
+.vote .no.sel,.vote .no:hover{background:var(--no);border-color:var(--no);color:#fff}
+.status{font-size:14px;color:var(--mute);margin-top:10px;min-height:1.5em}
+.doc{border:1px solid var(--line);border-radius:14px;padding:clamp(20px,4vw,44px);background:var(--bg)}
+.doc header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;align-items:end;border-bottom:3px solid var(--red);padding-bottom:16px;margin-bottom:20px}
+.meta{font-size:15px;color:var(--mute)}
+.setup{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 24px}
+.setup div{background:var(--panel);border-radius:10px;padding:10px 14px}
+.setup b{display:block;font-size:13px;color:var(--mute);font-weight:600}
+.setup span{font-size:17px;font-weight:700}
+.doc h3{margin:26px 0 8px;font-size:24px}
+.sl{list-style:none;margin:0;padding:0;counter-reset:r}
+.sl li{counter-increment:r;padding:12px 0 12px 40px;border-bottom:1px solid var(--line);position:relative;break-inside:avoid}
+.sl li::before{content:counter(r);position:absolute;left:0;top:12px;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font-size:13px;font-weight:700;display:grid;place-content:center}
+.sl li b{display:block}
+.sl li .ex{margin-top:8px;padding:10px}
+.sl.no li::before{background:var(--mute);content:"✕"}
+.sl.no li b{text-decoration:line-through;color:var(--mute)}
+.sign{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:28px 24px;margin-top:36px}
+.sign div{border-top:1.5px solid var(--ink);padding-top:6px;font-size:14px;color:var(--mute)}
+.opts{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin:0 0 18px}
+.opts label{display:flex;gap:8px;align-items:center;font-size:15px;cursor:pointer}
+.warn{background:color-mix(in srgb,var(--red) 10%,var(--bg));border:1px solid color-mix(in srgb,var(--red) 35%,var(--bg));border-radius:12px;padding:14px 16px;margin-bottom:18px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+footer{max-width:960px;margin:auto;padding:0 max(5vw,16px) 40px;font-size:13px;color:var(--mute)}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.fan{height:200px;order:-1}.rule .row{grid-template-columns:auto minmax(0,1fr)}.rule .more{grid-column:2;justify-self:start}.rule .ex{margin-left:0}}
+@media(max-width:420px){.card{width:52px;height:74px}.card .pip{font-size:26px}.card .ix{font-size:12px}.cards{min-height:78px}.wait{width:52px;height:74px}.cards .back+.back{margin-left:-40px}.vote{grid-template-columns:1fr}}
+@media print{
+  @page{margin:14mm}
+  body{background:#fff;color:#000;font-size:11.5pt}
+  .top,.noprint,footer,.toast{display:none!important}
+  main{padding:0;max-width:none}
+  .view{display:none!important}#v-podsumowanie{display:block!important}
+  .doc{border:0;padding:0}
+  .ex{background:#fafafa;border-color:#ddd}
+  .sl li::before,.doc header{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .setup div{border:1px solid #ddd;background:#fff}
+}
+</style>
+</head>
+<body>
+<div class="top noprint"><div class="in">
+  <a class="brand" href="#start">Makao: ustalamy zasady</a>
+  <ol class="steps" id="steps">
+    <li><a href="#start" data-v="start">1. Stół</a></li>
+    <li><a href="#podstawy" data-v="podstawy">2. Podstawy</a></li>
+    <li><a href="#wariacje" data-v="wariacje">3. Wariacje</a></li>
+    <li><a href="#podsumowanie" data-v="podsumowanie">4. Podsumowanie</a></li>
+  </ol>
+</div></div>
+
+<main>
+<section class="view" id="v-start">
+  <div class="hero">
+    <div>
+      <h1>Zanim ktoś rzuci króla pik, ustalcie zasady</h1>
+      <p class="lead">Przeklikajcie razem zasady podstawowe i każdą wariację. Na końcu dostaniecie kartkę z ustaleniami do wydruku albo zapisania jako PDF.</p>
+    </div>
+    <div class="fan" id="fan" aria-hidden="true"></div>
+  </div>
+  <form class="form" id="setup" onsubmit="return false">
+    <div class="wide">
+      <label class="f" for="players">Kto gra?</label>
+      <input type="text" id="players" placeholder="np. Ania, Bartek, Celina" autocomplete="off">
+      <div class="hint">Imiona po przecinku. Pojawią się na podsumowaniu, z miejscem na podpis.</div>
+    </div>
+    <div><label class="f" for="s-cards">Karty na start</label>
+      <select id="s-cards"><option>5</option><option>6</option><option>7</option></select></div>
+    <div><label class="f" for="s-decks">Talie</label>
+      <select id="s-decks"><option value="1">1 talia (52 karty)</option><option value="2">2 talie (dużo graczy)</option></select></div>
+    <div><label class="f" for="s-end">Koniec rozdania</label>
+      <select id="s-end"><option value="first">Wygrywa pierwszy, który się pozbędzie kart</option><option value="last">Gramy do końca – ostatni przegrywa</option></select></div>
+    <div><label class="f" for="s-empty">Gdy talia się skończy</label>
+      <select id="s-empty"><option value="shuffle">Tasujemy stos (bez górnej karty)</option><option value="stop">Koniec rozdania, liczymy karty</option></select></div>
+  </form>
+  <div class="bar"><span></span><a class="btn pri" href="#podstawy">Dalej: zasady podstawowe →</a></div>
+</section>
+
+<section class="view" id="v-podstawy">
+  <h2>Zasady podstawowe</h2>
+  <p class="lead">Zakładamy, że wszyscy je znają, więc są zaznaczone. Odznaczcie te, których u was nie ma. Przy każdej możecie podejrzeć przykład.</p>
+  <ul class="rules" id="baseList"></ul>
+  <div class="bar"><a class="btn" href="#start">← Wstecz</a><a class="btn pri" href="#wariacje">Dalej: wariacje →</a></div>
+</section>
+
+<section class="view" id="v-wariacje">
+  <h2>Wariacje</h2>
+  <p class="lead">Każdą trzeba świadomie przyjąć albo odrzucić. Kliknijcie numer, żeby wrócić do dowolnej.</p>
+  <div class="prog" id="prog" role="group" aria-label="Postęp wariacji"></div>
+  <article class="vcard" id="vcard" aria-live="polite"></article>
+  <div class="status" id="vstatus"></div>
+  <div class="bar"><button type="button" id="vprev">← Poprzednia</button><button type="button" id="vnext">Następna →</button></div>
+</section>
+
+<section class="view" id="v-podsumowanie">
+  <div class="warn noprint" id="sumWarn" hidden></div>
+  <div class="opts noprint">
+    <button type="button" class="pri" id="print">Drukuj / zapisz PDF</button>
+    <button type="button" id="copy">Kopiuj link do ustaleń</button>
+    <label><input type="checkbox" id="withEx"> Dołącz obrazkowe przykłady</label>
+    <label><input type="checkbox" id="withNo" checked> Pokaż też odrzucone</label>
+  </div>
+  <div class="doc" id="doc"></div>
+  <div class="bar noprint"><a class="btn" href="#wariacje">← Wróć do wariacji</a><button type="button" id="reset">Zacznij od nowa</button></div>
+</section>
+</main>
+<footer class="noprint">Ustalenia zapisują się w tej przeglądarce. W oknie drukowania wybierz „Zapisz jako PDF”, żeby mieć plik.</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const P=['Ania','Bartek','Celina','Darek'];
+const BASE=[
+ {id:'kolor',t:'Kolor albo wartość',d:'Kładziesz kartę w tym samym kolorze albo o tej samej wartości co karta na stosie.',ex:[{pile:'7H'},{p:P[0],play:['9H'],n:'ten sam kolor'},{p:P[1],play:['9S'],n:'ta sama wartość'}]},
+ {id:'dobierz',t:'Nie masz czym zagrać – dobierasz kartę',d:'Kto nie może dołożyć karty, bierze jedną z talii i kolejka idzie dalej.',ex:[{pile:'7H'},{p:P[0],draw:1,n:'brak kiera i siódemki'},{p:P[1],play:['7C']}]},
+ {id:'dobmimo',t:'Można dobrać, nawet mając czym zagrać',d:'Zamiast zagrać, wolno dobrać kartę – na przykład żeby przytrzymać asa na później.',ex:[{pile:'5D'},{p:P[0],draw:1,n:'ma 5♣, ale woli dobrać'}]},
+ {id:'dwojka',t:'Dwójka – następny bierze 2 karty',d:'Następny gracz dobiera dwie karty i traci ruch.',ex:[{pile:'5S'},{p:P[0],play:['2S']},{p:P[1],draw:2,n:'bierze 2'}]},
+ {id:'trojka',t:'Trójka – następny bierze 3 karty',d:'Następny gracz dobiera trzy karty i traci ruch.',ex:[{pile:'9D'},{p:P[0],play:['3D']},{p:P[1],draw:3,n:'bierze 3'}]},
+ {id:'czworka',t:'Czwórka – następny czeka kolejkę',d:'Następny gracz pauzuje jedną kolejkę.',ex:[{pile:'4H'},{p:P[0],play:['4C']},{p:P[1],wait:1,n:'czeka'},{p:P[2],play:['8C']}]},
+ {id:'odbijanie',t:'Karty karne odbija się taką samą kartą, kara rośnie',d:'Na dwójkę dwójkę, na trójkę trójkę, na czwórkę czwórkę. Kary się sumują i trafiają do pierwszego, kto nie odbije.',ex:[{p:P[0],play:['2S']},{p:P[1],play:['2H'],n:'odbija'},{p:P[2],draw:4,n:'bierze 2+2'}]},
+ {id:'walet',t:'Walet żąda',d:'Kto kładzie waleta, mówi jakiej wartości żąda. Następni muszą ją dołożyć albo dobrać kartę. Żądanie można zmienić innym waletem.',ex:[{p:P[0],play:['JC'],say:'Żądam dziewiątek'},{p:P[1],play:['9D']},{p:P[2],draw:1,n:'nie ma 9 – dobiera'}]},
+ {id:'waletniefunk',t:'Walet żąda tylko kart niefunkcyjnych',d:'Można żądać tylko 5, 6, 7, 8, 9 lub 10. Nie wolno żądać dwójek, trójek, czwórek, figur ani asów.',ex:[{p:P[0],play:['JD'],say:'Żądam siódemek',n:'dozwolone'},{p:P[1],play:['JS'],say:'Żądam dwójek',bad:1,n:'niedozwolone'}]},
+ {id:'waletstol',t:'Żądanie waleta obowiązuje cały stół',d:'Żądanie trwa pełną kolejkę, aż wróci do gracza, który położył waleta. On też musi dołożyć żądaną kartę.',ex:[{p:P[0],play:['JH'],say:'Żądam ósemek'},{p:P[1],play:['8C']},{p:P[2],play:['8D']},{p:P[0],play:['8H'],n:'żądający też'}]},
+ {id:'dama',t:'Dama na wszystko, wszystko na damę',d:'Damę można położyć na dowolną kartę, a na damę dowolną kartę.',ex:[{pile:'8C'},{p:P[0],play:['QH'],n:'na trefla'},{p:P[1],play:['6S'],n:'cokolwiek'}]},
+ {id:'krolkier',t:'Król kier – następny bierze 5 kart',d:'Następny gracz dobiera pięć kart i traci ruch.',ex:[{pile:'9H'},{p:P[0],play:['KH']},{p:P[1],draw:5,n:'bierze 5'}]},
+ {id:'krolpik',t:'Król pik – karę bierze poprzedni gracz',d:'Król pik działa do tyłu: 5 kart bierze gracz przed tobą, potem gra wraca do normalnej kolejności.',ex:[{p:P[0],play:['8S']},{p:P[1],play:['KS'],n:'działa wstecz'},{p:P[0],draw:5,n:'bierze 5'}]},
+ {id:'krolznoszenie',t:'Król kier i król pik się znoszą',d:'Król pik położony na króla kier (lub odwrotnie) kasuje karę. Nikt nie bierze.',ex:[{p:P[0],play:['KH']},{p:P[1],play:['KS'],n:'znosi'},{p:P[2],play:['9S'],n:'nikt nie bierze'}]},
+ {id:'as',t:'As zmienia kolor',d:'Kto kładzie asa, mówi na jaki kolor zmienia. Następny musi dołożyć ten kolor.',ex:[{pile:'10D'},{p:P[0],play:['AC'],say:'Zmieniam na kier'},{p:P[1],play:['6H']}]},
+ {id:'asnaas',t:'As na asa',d:'Na asa można od razu położyć innego asa i zmienić kolor jeszcze raz.',ex:[{p:P[0],play:['AS'],say:'Na karo'},{p:P[1],play:['AH'],say:'Jednak na trefl'},{p:P[2],play:['10C']}]},
+ {id:'makao',t:'Jedna karta w ręce – mówisz „makao”',d:'Kto zostaje z jedną kartą, mówi „makao”. Jeśli ktoś przyłapie, że nie powiedział – bierze 5 kart.',ex:[{p:'Ty',play:['8H'],say:'Makao!',n:'zostaje 1 karta'},{p:'Ty',play:['8C'],bad:1,n:'cisza = +5 kart'}]},
+ {id:'pomakale',t:'Ostatnia karta – mówisz „po makale”',d:'Kładąc ostatnią kartę, mówisz „po makale”. Jeśli nie powiesz – bierzesz 5 kart.',ex:[{pile:'8H'},{p:'Ty',play:['5H'],say:'Po makale!',n:'wygrana'}]}
+];
+const VARS=[
+ {id:'vstart',t:'Karta funkcyjna na start wraca do talii',d:'Jeśli pierwsza odkryta karta jest funkcyjna (2, 3, 4, W, D, K♥, K♠, A), wkłada się ją do talii i odkrywa następną.',ex:[{p:'Start',play:['2D'],bad:1,n:'do talii'},{p:'Start',play:['8C'],n:'od tej zaczynamy'}]},
+ {id:'v23',t:'Dwójka i trójka w tym samym kolorze się odbijają',d:'Na 2♥ można położyć 3♥ (i odwrotnie). Kara przechodzi dalej i się sumuje.',ex:[{p:P[0],play:['2H']},{p:P[1],play:['3H'],n:'odbija'},{p:P[2],draw:5,n:'bierze 2+3'}]},
+ {id:'vschpion',t:'Schodki pionowe',d:'W jednym ruchu kładziesz kolejne wartości w tym samym kolorze, np. 2, 3, 4, 5. Działa ostatnia karta z ciągu.',ex:[{pile:'9S'},{p:P[0],play:['5S','6S','7S','8S'],n:'kolejne piki'}]},
+ {id:'vschpoz',t:'Schodki poziome',d:'W jednym ruchu kładziesz kilka kart tej samej wartości w różnych kolorach. Pierwsza musi pasować do stosu.',ex:[{pile:'7H'},{p:P[0],play:['7H','7S','7C'],n:'trzy siódemki'}]},
+ {id:'vkoniecfunk',t:'Nie można skończyć kartą funkcyjną',d:'Ostatnią kartą nie może być 2, 3, 4, walet, as ani wojenny król. Trzeba wtedy dobrać.',ex:[{pile:'9S'},{p:'Ty',play:['2S'],say:'Po makale!',bad:1,n:'nie wolno'},{p:'Ty',draw:1,n:'dobierasz'}]},
+ {id:'vbumerang',t:'Bumerang na mecie',d:'Możesz skończyć kartą funkcyjną, ale to jeszcze nie wygrana. Jeśli pozostali odbiją karę i wróci ona do ciebie, bierzesz ją i grasz dalej. Wygrywasz dopiero, gdy kara zatrzyma się na kimś innym. Przy zasadzie „Pierwsza dobrana karta ratuje” możesz się jeszcze wybronić.',excl:'vkoniecfunk',ex:[{p:'Ty',play:['2H'],say:'Po makale!'},{p:P[0],play:['2S'],n:'odbija'},{p:P[1],play:['2C'],n:'odbija'},{p:'Ty',draw:6,n:'kara wraca: 2+2+2'}]},
+ {id:'vkneutral',t:'Król trefl lub karo anuluje karę z króla',d:'Na wojennego króla (kier lub pik) można położyć króla trefl lub karo. Kara przepada i nikt nie bierze.',ex:[{p:P[0],play:['KH']},{p:P[1],play:['KC'],n:'anuluje'},{p:P[2],play:['5C'],n:'gra normalnie'}]},
+ {id:'vpierwsza',t:'Pierwsza dobrana karta ratuje',d:'Jeśli karta, którą właśnie dobrałeś, pasuje do stosu, możesz ją od razu zagrać w tym samym ruchu.',ex:[{pile:'10C'},{p:P[0],draw:1,n:'dobiera 3♣'},{p:P[0],play:['3C'],n:'i od razu kładzie'}]},
+ {id:'vjoker',t:'Joker to dowolna karta',d:'Gramy z jokerami. Joker zastępuje każdą kartę, także funkcyjną. Kładąc go, mówisz na głos, czym jest.',ex:[{pile:'6D'},{p:P[0],play:['JK'],say:'To jest 2 karo'},{p:P[1],draw:2,n:'bierze 2'}]},
+ {id:'vkpiknext',t:'Król pik – karę bierze następny gracz',d:'Król pik działa jak król kier: 5 kart bierze gracz po tobie, a nie przed tobą.',replaces:'krolpik',ex:[{p:P[0],play:['8S']},{p:P[1],play:['KS'],n:'działa do przodu'},{p:P[2],draw:5,n:'bierze 5'}]},
+ {id:'vkrol23',t:'Dwójki i trójki łączą się z królami',d:'Na króla kier lub pik można dołożyć 2 lub 3 w tym samym kolorze (i odwrotnie). Kary się sumują.',ex:[{p:P[0],play:['KH']},{p:P[1],play:['2H'],n:'dokłada'},{p:P[2],draw:7,n:'bierze 5+2'}]},
+ {id:'vkodbijanie',t:'Króle kier i pik odbijają karę, kara rośnie',d:'Zamiast się znosić, król pik położony na króla kier (lub odwrotnie) przekazuje karę dalej i dokłada swoje 5 kart.',replaces:'krolznoszenie',ex:[{p:P[0],play:['KH']},{p:P[1],play:['KS'],n:'odbija wstecz'},{p:P[0],draw:10,n:'bierze 5+5'}]},
+ {id:'vdama',t:'Dama ratuje',d:'Damę można położyć na aktywną kartę karną (2, 3, 4, króla). Kara przepada.',ex:[{p:P[0],play:['3C']},{p:P[1],play:['QH'],n:'kara anulowana'},{p:P[2],play:['7H']}]},
+ {id:'v5',t:'Piątka na wszystko, wszystko na piątkę',d:'Piątka działa jak dama: można ją położyć na każdą kartę i każdą kartę na nią.',ex:[{pile:'9C'},{p:P[0],play:['5H'],n:'na trefla'},{p:P[1],play:['KD'],n:'cokolwiek'}]},
+ {id:'v4tarcza',t:'Czwórka zatrzymuje karę z dwójki lub trójki',d:'Zamiast dobierać, kładziesz czwórkę w tym samym kolorze: kara przepada, a następny gracz tylko czeka kolejkę.',tag:'rzadziej spotykana',ex:[{p:P[0],play:['2D']},{p:P[1],play:['4D'],n:'blokuje'},{p:P[2],wait:1,n:'czeka'}]},
+ {id:'vwaletfunkcyjne',t:'Walet może żądać kart funkcyjnych',d:'Wolno zażądać też dwójek, trójek, czwórek, królów czy asów. Karty położone na żądanie tracą wtedy swoją funkcję: nikt nie bierze kary, nikt nie czeka, as nie zmienia koloru.',replaces:'waletniefunk',ex:[{p:P[0],play:['JS'],say:'Żądam dwójek'},{p:P[1],play:['2C'],n:'bez kary'},{p:P[2],play:['2D'],n:'nikt nie bierze'}]},
+ {id:'vwaletnext',t:'Żądanie waleta dotyczy tylko następnego gracza',d:'Żądaną kartę musi dołożyć tylko gracz zaraz po waletcie. Potem gra toczy się normalnie, według karty na stosie.',replaces:'waletstol',ex:[{p:P[0],play:['JH'],say:'Żądam ósemek'},{p:P[1],play:['8C'],n:'spełnia żądanie'},{p:P[2],play:['5C'],n:'już normalnie'}]},
+ {id:'vasbezasa',t:'Asa nie można przebić asem',d:'Po asie trzeba dołożyć wybrany kolor. Kolejny as nie zmienia koloru ponownie.',replaces:'asnaas',ex:[{p:P[0],play:['AS'],say:'Na karo'},{p:P[1],play:['AH'],say:'Na trefl',bad:1,n:'nie wolno'},{p:P[1],play:['9D'],n:'musi dać karo'}]},
+ {id:'vschmix',t:'Łączenie schodków pionowych i poziomych',d:'Jeden ciąg może zmieniać kierunek, np. 2, 2, 3, 4, 5, 5, 5 – kolejne wartości w kolorze, a na zmianie koloru ta sama wartość.',ex:[{pile:'4S'},{p:P[0],play:['5S','6S','6H','7H','7C'],n:'w górę i w bok'}]},
+ {id:'vdoskutku',t:'Dobierasz do skutku',d:'Kto nie ma czym zagrać, dobiera karty tak długo, aż trafi taką, którą może położyć.',ex:[{pile:'10C'},{p:P[0],draw:3,n:'pudło, pudło…'},{p:P[0],play:['10H'],n:'trafione'}]},
+ {id:'vmusisz',t:'Masz czym zagrać – musisz zagrać',d:'Dobierać wolno tylko wtedy, gdy naprawdę nie ma się pasującej karty. Nie można chomikować kart na później.',replaces:'dobmimo',ex:[{pile:'5D'},{p:P[0],draw:1,bad:1,n:'ma 5♣ – nie wolno dobrać'},{p:P[0],play:['5C'],n:'musi zagrać'}]},
+ {id:'v7',t:'Siódemka zmienia kolor',d:'Wariant rumuński: siódemka działa jak as – kładzie się ją na wszystko i zmienia kolor.',tag:'rzadko spotykana',ex:[{pile:'KD'},{p:P[0],play:['7S'],say:'Zmieniam na kier'},{p:P[1],play:['9H']}]}
+];
+
+const SUIT={H:'♥',D:'♦',S:'♠',C:'♣'},RANK={J:'W',Q:'D',K:'K',A:'A'},VS='︎';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const card=c=>{
+  if(c==='X')return '<span class="card back"></span>';
+  if(c==='JK')return '<span class="card joker"><b>JOKER</b><span class="pip">★</span></span>';
+  const s=c.slice(-1),r=c.slice(0,-1),R=RANK[r]||r,y=SUIT[s]+VS,red=s==='H'||s==='D';
+  return `<span class="card${red?' red':''}" aria-label="${R}${SUIT[s]}"><span class="ix">${R}<br>${y}</span><span class="pip">${y}</span><span class="ix rot">${R}<br>${y}</span></span>`;
+};
+const beat=b=>{
+  if(b.pile)return `<div class="beat"><div class="who">Na stosie</div><div class="cards">${card(b.pile)}</div><div class="cap">&nbsp;</div></div>`;
+  let c='';
+  if(b.play)c+=b.play.map(card).join('');
+  if(b.draw)c+=Array.from({length:Math.min(b.draw,4)},()=>card('X')).join('')+`<span class="plus">+${b.draw}</span>`;
+  if(b.wait)c+='<span class="wait">czeka</span>';
+  return `<div class="beat${b.bad?' bad':''}"><div class="who">${esc(b.p)}</div><div class="cards">${c}</div>${b.say?`<div class="say">${esc(b.say)}</div>`:''}<div class="cap">${esc(b.n||'')}</div></div>`;
+};
+const exHtml=ex=>`<div class="ex">${ex.map(beat).join('<span class="arr" aria-hidden="true">→</span>')}</div>`;
+
+/* stan */
+const KEY='makao-zasady-v1';
+let S={players:'',cards:'5',decks:'1',end:'first',empty:'shuffle',off:[],v:{},cur:0};
+const pack=()=>btoa(unescape(encodeURIComponent(JSON.stringify({p:S.players,c:S.cards,d:S.decks,e:S.end,m:S.empty,o:S.off,v:VARS.map(v=>S.v[v.id]===true?1:S.v[v.id]===false?2:0).join('')})))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const unpack=z=>{const o=JSON.parse(decodeURIComponent(escape(atob(z.replace(/-/g,'+').replace(/_/g,'/')))));
+  S.players=o.p||'';S.cards=o.c||'5';S.decks=o.d||'1';S.end=o.e||'first';S.empty=o.m||'shuffle';S.off=Array.isArray(o.o)?o.o:[];S.v={};
+  String(o.v||'').split('').forEach((x,i)=>{if(VARS[i]&&x!=='0')S.v[VARS[i].id]=x==='1'});};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+try{const z=new URLSearchParams(location.search).get('z');if(z){unpack(z);history.replaceState(null,'',location.pathname+'#podsumowanie')}else{const l=JSON.parse(localStorage.getItem(KEY)||'null');if(l)S=Object.assign(S,l)}}catch(e){}
+
+/* start */
+const fan=$('#fan'),fanCards=['2S','JC','QH','KH','AD'];
+fan.innerHTML=fanCards.map(card).join('');
+[...fan.children].forEach((el,i)=>{el.style.transform=`translateX(-50%) rotate(${(i-2)*14}deg)`;el.style.zIndex=i});
+const fields={players:'players',cards:'s-cards',decks:'s-decks',end:'s-end',empty:'s-empty'};
+for(const[k,id]of Object.entries(fields)){const el=document.getElementById(id);el.value=S[k];el.addEventListener('input',()=>{S[k]=el.value;save()})}
+
+/* podstawy */
+const renderBase=()=>{$('#baseList').innerHTML=BASE.map(r=>{const on=!S.off.includes(r.id);return `<li class="rule${on?'':' off'}" data-id="${r.id}"><div class="row">
+  <input type="checkbox" class="chk" id="b-${r.id}" ${on?'checked':''} aria-label="${esc(r.t)}">
+  <div><label for="b-${r.id}"><h3>${esc(r.t)}</h3></label><p class="d">${esc(r.d)}</p></div>
+  <button type="button" class="more" aria-expanded="false">Pokaż przykład</button></div>
+  <div class="exw" hidden>${exHtml(r.ex)}</div></li>`}).join('')};
+renderBase();
+$('#baseList').addEventListener('change',e=>{const li=e.target.closest('.rule');if(!li)return;const id=li.dataset.id;
+  S.off=S.off.filter(x=>x!==id);if(!e.target.checked)S.off.push(id);li.classList.toggle('off',!e.target.checked);save()});
+$('#baseList').addEventListener('click',e=>{const b=e.target.closest('.more');if(!b)return;const w=b.closest('.rule').querySelector('.exw');
+  w.hidden=!w.hidden;b.setAttribute('aria-expanded',String(!w.hidden));b.textContent=w.hidden?'Pokaż przykład':'Ukryj przykład'});
+
+/* wariacje */
+const answered=()=>VARS.filter(v=>typeof S.v[v.id]==='boolean').length;
+const conflicts=v=>VARS.filter(x=>x.excl===v.id||v.excl===x.id);
+const renderVar=()=>{
+  const i=Math.max(0,Math.min(S.cur,VARS.length-1)),v=VARS[i],a=S.v[v.id];
+  const cf=conflicts(v),blocked=cf.filter(x=>S.v[x.id]===true);
+  $('#prog').innerHTML=VARS.map((x,j)=>{const y=S.v[x.id];return `<button type="button" data-i="${j}" class="${y===true?'y':y===false?'n':''}${j===i?' cur':''}" title="${esc(x.t)}" aria-label="Wariacja ${j+1}: ${esc(x.t)}${y===true?' (gramy)':y===false?' (nie gramy)':''}">${j+1}</button>`}).join('');
+  $('#vcard').innerHTML=`<div class="num">Wariacja ${i+1} z ${VARS.length}${v.tag?`<span class="tag">${esc(v.tag)}</span>`:''}</div>
+   <h2>${esc(v.t)}</h2><p class="d">${esc(v.d)}</p>${v.replaces?`<p class="d"><b>Zastępuje zasadę podstawową „${esc(BASE.find(b=>b.id===v.replaces).t)}”.</b></p>`:''}${cf.length?`<p class="d"><b>${blocked.length?`Odpada, bo przyjęliście „${esc(blocked[0].t)}” – te zasady się wykluczają. Żeby wybrać tę, najpierw odrzućcie tamtą.`:`Wyklucza się z „${esc(cf[0].t)}”.`}</b></p>`:''}${exHtml(v.ex)}
+   <div class="vote"><button type="button" class="yes${a===true?' sel':''}" data-a="1"${blocked.length?' disabled':''}>✓ Gramy z tym</button><button type="button" class="no${a===false?' sel':''}" data-a="0">✕ Nie gramy</button></div>`;
+  const n=answered(),left=VARS.length-n;
+  $('#vstatus').innerHTML=left?`Zostało ${left} do ustalenia.`:'Wszystko ustalone. <a href="#podsumowanie">Przejdź do podsumowania →</a>';
+  $('#vprev').disabled=i===0;
+  $('#vnext').textContent=i===VARS.length-1?'Podsumowanie →':'Następna →';
+  updSteps();
+};
+$('#prog').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.cur=+b.dataset.i;save();renderVar()});
+$('#vcard').addEventListener('click',e=>{const b=e.target.closest('.vote button');if(!b)return;
+  const cv=VARS[S.cur];S.v[cv.id]=b.dataset.a==='1';
+  if(S.v[cv.id])conflicts(cv).forEach(x=>{S.v[x.id]=false});
+  const nx=VARS.findIndex((v,j)=>j>S.cur&&typeof S.v[v.id]!=='boolean'),first=VARS.findIndex(v=>typeof S.v[v.id]!=='boolean');
+  const go=nx>=0?nx:first;save();
+  if(go>=0){S.cur=go;renderVar();$('#vcard').scrollIntoView({block:'nearest',behavior:'smooth'})}else{renderVar();location.hash='podsumowanie'}});
+$('#vprev').addEventListener('click',()=>{if(S.cur>0){S.cur--;save();renderVar()}});
+$('#vnext').addEventListener('click',()=>{if(S.cur<VARS.length-1){S.cur++;save();renderVar()}else location.hash='podsumowanie'});
+document.addEventListener('keydown',e=>{if(!$('#v-wariacje').classList.contains('on')||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+  if(e.key==='ArrowLeft')$('#vprev').click();if(e.key==='ArrowRight')$('#vnext').click()});
+
+/* podsumowanie */
+const LBL={cards:{},decks:{1:'1 talia',2:'2 talie'},end:{first:'Wygrywa pierwszy bez kart',last:'Do końca, ostatni przegrywa'},empty:{shuffle:'Tasujemy stos',stop:'Koniec rozdania'}};
+const today=()=>new Date().toLocaleDateString('pl-PL',{day:'numeric',month:'long',year:'numeric'});
+const renderSum=()=>{
+  const ex=$('#withEx').checked,no=$('#withNo').checked;
+  const names=S.players.split(',').map(s=>s.trim()).filter(Boolean);
+  const left=VARS.filter(v=>typeof S.v[v.id]!=='boolean');
+  const w=$('#sumWarn');w.hidden=!left.length;
+  if(left.length)w.innerHTML=`Nieustalone wariacje (${left.length}): ${left.map(v=>esc(v.t)).join(', ')}. Na wydruku będą oznaczone jako „do ustalenia”. <a href="#wariacje" id="goLeft">Dokończ</a>`;
+  const item=r=>`<li><b>${esc(r.t)}</b><span class="d">${esc(r.d)}</span>${ex?exHtml(r.ex):''}</li>`;
+  const yesV=VARS.filter(v=>S.v[v.id]===true),noV=VARS.filter(v=>S.v[v.id]===false);
+  const repl=yesV.map(v=>v.replaces).filter(Boolean);
+  const yesB=BASE.filter(r=>!S.off.includes(r.id)&&!repl.includes(r.id)),noB=BASE.filter(r=>S.off.includes(r.id)&&!repl.includes(r.id));
+  $('#doc').innerHTML=`<header><div><h2>Zasady gry w Makao</h2><div class="meta">Ustalone ${today()}${names.length?' · grają: '+names.map(esc).join(', '):''}</div></div>
+   <div class="cards" aria-hidden="true">${['KH','QS','AD'].map(card).join('')}</div></header>
+   <div class="setup"><div><b>Karty na start</b><span>${esc(S.cards)}</span></div><div><b>Talie</b><span>${LBL.decks[S.decks]||''}</span></div><div><b>Koniec rozdania</b><span>${LBL.end[S.end]||''}</span></div><div><b>Gdy talia się skończy</b><span>${LBL.empty[S.empty]||''}</span></div></div>
+   <h3>Zasady podstawowe</h3><ol class="sl">${yesB.map(item).join('')||'<li>Brak</li>'}</ol>
+   <h3>Wariacje, z którymi gramy</h3><ol class="sl">${yesV.map(item).join('')||'<li><b>Żadnych – gramy na podstawowych zasadach</b></li>'}</ol>
+   ${left.length?`<h3>Do ustalenia</h3><ul class="sl no">${left.map(v=>`<li><b style="text-decoration:none">${esc(v.t)}</b></li>`).join('')}</ul>`:''}
+   ${no&&(noB.length||noV.length)?`<h3>Nie gramy z tym</h3><ul class="sl no">${noB.concat(noV).map(r=>`<li><b>${esc(r.t)}</b></li>`).join('')}</ul>`:''}
+   <div class="sign">${(names.length?names:['Gracz','Gracz','Gracz']).map(n=>`<div>${esc(n)}</div>`).join('')}</div>`;
+};
+$('#withEx').addEventListener('change',renderSum);$('#withNo').addEventListener('change',renderSum);
+$('#print').addEventListener('click',()=>{try{window.print()}catch(e){toast('Użyj Ctrl+P, żeby wydrukować')}});
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2200)};
+$('#copy').addEventListener('click',async()=>{const url=location.href.split(/[?#]/)[0]+'?z='+pack()+'#podsumowanie';
+  try{await navigator.clipboard.writeText(url);toast('Link skopiowany')}catch(e){prompt?.('Skopiuj link:',url)}});
+$('#reset').addEventListener('click',()=>{if(!confirm('Wyczyścić wszystkie ustalenia?'))return;
+  S={players:'',cards:'5',decks:'1',end:'first',empty:'shuffle',off:[],v:{},cur:0};save();
+  for(const[k,id]of Object.entries(fields))document.getElementById(id).value=S[k];renderBase();location.hash='start'});
+
+/* nawigacja */
+const VIEWS=['start','podstawy','wariacje','podsumowanie'];
+const updSteps=()=>{const cur=(location.hash.slice(1)||'start');document.querySelectorAll('#steps a').forEach(a=>a.classList.toggle('on',a.dataset.v===cur))};
+const route=()=>{let v=location.hash.slice(1);if(!VIEWS.includes(v))v='start';
+  VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
+  if(v==='wariacje'){if(S.cur==null)S.cur=0;renderVar()}
+  if(v==='podsumowanie')renderSum();
+  updSteps();window.scrollTo(0,0)};
+window.addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
