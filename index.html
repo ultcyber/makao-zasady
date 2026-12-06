@@ -116,6 +116,9 @@ button:hover{border-color:var(--mute)}
 .opts{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin:0 0 18px}
 .opts label{display:flex;gap:8px;align-items:center;font-size:15px;cursor:pointer}
 .warn{background:color-mix(in srgb,var(--red) 10%,var(--bg));border:1px solid color-mix(in srgb,var(--red) 35%,var(--bg));border-radius:12px;padding:14px 16px;margin-bottom:18px}
+.saved{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.saved[hidden]{display:none}
+.saved .hint{margin:0}
 .coffee{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 20px;margin-top:36px;padding-top:24px;border-top:1px solid var(--line);text-align:center}
 .coffee p{margin:0;color:var(--mute)}
 .coffee img{display:block;height:60px;width:217px}
@@ -172,7 +175,7 @@ footer{max-width:960px;margin:auto;padding:0 max(5vw,16px) 40px;font-size:13px;c
     <div><label class="f" for="s-empty">Gdy talia się skończy</label>
       <select id="s-empty"><option value="shuffle">Tasujemy stos (bez górnej karty)</option><option value="stop">Koniec rozdania, liczymy karty</option></select></div>
   </form>
-  <div class="bar"><span></span><a class="btn pri" href="#podstawy">Dalej: zasady podstawowe →</a></div>
+  <div class="bar"><span class="saved" id="saved" hidden><button type="button" id="reset2">Zacznij od nowa</button><span class="hint" id="savedInfo"></span></span><span></span><a class="btn pri" href="#podstawy">Dalej: zasady podstawowe →</a></div>
 </section>
 
 <section class="view" id="v-podstawy">
@@ -290,7 +293,7 @@ const fan=$('#fan'),fanCards=['2S','JC','QH','KH','AD'];
 fan.innerHTML=fanCards.map(card).join('');
 [...fan.children].forEach((el,i)=>{el.style.transform=`translateX(-50%) rotate(${(i-2)*14}deg)`;el.style.zIndex=i});
 const fields={players:'players',cards:'s-cards',decks:'s-decks',end:'s-end',empty:'s-empty'};
-for(const[k,id]of Object.entries(fields)){const el=document.getElementById(id);el.value=S[k];el.addEventListener('input',()=>{S[k]=el.value;save()})}
+for(const[k,id]of Object.entries(fields)){const el=document.getElementById(id);el.value=S[k];el.addEventListener('input',()=>{S[k]=el.value;save();updSaved()})}
 
 /* podstawy */
 const renderBase=()=>{$('#baseList').innerHTML=BASE.map(r=>{const on=!S.off.includes(r.id);return `<li class="rule${on?'':' off'}" data-id="${r.id}"><div class="row">
@@ -359,15 +362,20 @@ $('#print').addEventListener('click',()=>{try{window.print()}catch(e){toast('Uż
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2200)};
 $('#copy').addEventListener('click',async()=>{const url=location.href.split(/[?#]/)[0]+'?z='+pack()+'#podsumowanie';
   try{await navigator.clipboard.writeText(url);toast('Link skopiowany')}catch(e){prompt?.('Skopiuj link:',url)}});
-$('#reset').addEventListener('click',()=>{if(!confirm('Wyczyścić wszystkie ustalenia?'))return;
+const doReset=()=>{if(!confirm('Wyczyścić wszystkie ustalenia?'))return;
   S={players:'',cards:'5',decks:'1',end:'first',empty:'shuffle',off:[],v:{},cur:0};save();
-  for(const[k,id]of Object.entries(fields))document.getElementById(id).value=S[k];renderBase();location.hash='start'});
+  for(const[k,id]of Object.entries(fields))document.getElementById(id).value=S[k];renderBase();
+  if(location.hash.slice(1)==='start')route();else location.hash='start'};
+$('#reset').addEventListener('click',doReset);$('#reset2').addEventListener('click',doReset);
+const updSaved=()=>{const n=answered(),has=n||S.off.length||S.players||S.cards!=='5'||S.decks!=='1'||S.end!=='first'||S.empty!=='shuffle';
+  $('#saved').hidden=!has;$('#savedInfo').textContent=has?`Zapisane ustalenia: ${n} z ${VARS.length} wariacji`:''};
 
 /* nawigacja */
 const VIEWS=['start','podstawy','wariacje','podsumowanie'];
 const updSteps=()=>{const cur=(location.hash.slice(1)||'start');document.querySelectorAll('#steps a').forEach(a=>a.classList.toggle('on',a.dataset.v===cur))};
 const route=()=>{let v=location.hash.slice(1);if(!VIEWS.includes(v))v='start';
   VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
+  if(v==='start')updSaved();
   if(v==='wariacje'){if(S.cur==null)S.cur=0;renderVar()}
   if(v==='podsumowanie')renderSum();
   updSteps();window.scrollTo(0,0)};
