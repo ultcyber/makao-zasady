@@ -155,7 +155,7 @@ footer{max-width:960px;margin:auto;padding:0 max(5vw,16px) 40px;font-size:13px;c
 @media(max-width:700px){.hero{grid-template-columns:1fr}.fan{height:200px;order:-1}.rule .row{grid-template-columns:auto minmax(0,1fr)}.rule .more{grid-column:2;justify-self:start}.rule .ex{margin-left:0}}
 @media(max-width:420px){.card{width:52px;height:74px}.card .pip{font-size:26px}.card .ix{font-size:12px}.cards{min-height:78px}.wait{width:52px;height:74px}.cards .back+.back{margin-left:-40px}.vote{grid-template-columns:1fr}}
 @media print{
-  @page{margin:14mm}
+  @page{margin:11mm 12mm}
   body{background:#fff;color:#000;font-size:11.5pt}
   .top,.noprint,footer,.toast{display:none!important}
   main{padding:0;max-width:none}
@@ -164,6 +164,25 @@ footer{max-width:960px;margin:auto;padding:0 max(5vw,16px) 40px;font-size:13px;c
   .ex{background:#fafafa;border-color:#ddd}
   .sl li::before,.doc header{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .setup div{border:1px solid #ddd;background:#fff}
+  /* jedna strona: zwarty układ w dwóch kolumnach, odrzucone na drugiej stronie */
+  body{font-size:9.5pt;line-height:1.35}
+  .doc header{padding-bottom:8px;margin-bottom:10px;border-bottom-width:2px}
+  .doc h2{font-size:22pt}
+  .doc header .cards{zoom:.55;min-height:0}
+  .meta{font-size:9pt}
+  .setup{grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 6px}
+  .setup div{padding:4px 8px;border-radius:6px}
+  .setup b{font-size:7.5pt}.setup span{font-size:9pt;line-height:1.2;display:block}
+  .doc h3{font-size:13pt;margin:10px 0 3px}
+  .sl{columns:2;column-gap:8mm}
+  .sl li{padding:1px 0 2px 22px;border-bottom:0}
+  .sl li::before{width:16px;height:16px;font-size:7.5pt;top:3px}
+  .sl li .d{font-size:8.3pt;line-height:1.25;display:block}
+  .sl.base li .d{display:none}
+  .sign{margin-top:26px;gap:22px 16px;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));break-inside:avoid}
+  .sign div{padding-top:3px;font-size:8.5pt}
+  .rej{break-before:page}
+  .rej h3{margin-top:0}
 }
 </style>
 </head>
@@ -229,7 +248,6 @@ footer{max-width:960px;margin:auto;padding:0 max(5vw,16px) 40px;font-size:13px;c
   <div class="opts noprint">
     <button type="button" class="pri" id="print">Drukuj / zapisz PDF</button>
     <button type="button" id="copy">Kopiuj link do ustaleń</button>
-    <label><input type="checkbox" id="withEx"> Dołącz obrazkowe przykłady</label>
     <label><input type="checkbox" id="withNo" checked> Pokaż też odrzucone</label>
   </div>
   <div class="doc" id="doc"></div>
@@ -393,25 +411,25 @@ document.addEventListener('keydown',e=>{if(!$('#v-wariacje').classList.contains(
 const LBL={cards:{},decks:{1:'1 talia',2:'2 talie'},end:{first:'Wygrywa pierwszy bez kart',last:'Do końca, ostatni przegrywa'},empty:{shuffle:'Tasujemy stos',stop:'Koniec rozdania'}};
 const today=()=>new Date().toLocaleDateString('pl-PL',{day:'numeric',month:'long',year:'numeric'});
 const renderSum=()=>{
-  const ex=$('#withEx').checked,no=$('#withNo').checked;
+  const no=$('#withNo').checked;
   const names=S.players.split(',').map(s=>s.trim()).filter(Boolean);
   const left=VARS.filter(v=>typeof S.v[v.id]!=='boolean');
   const w=$('#sumWarn');w.hidden=!left.length;
   if(left.length)w.innerHTML=`Nieustalone wariacje (${left.length}): ${left.map(v=>esc(v.t)).join(', ')}. Na wydruku będą oznaczone jako „do ustalenia”. <a href="#wariacje" id="goLeft">Dokończ</a>`;
-  const item=r=>`<li><b>${esc(r.t)}</b><span class="d">${esc(r.d)}</span>${ex?exHtml(r.ex):''}</li>`;
+  const item=r=>`<li><b>${esc(r.t)}</b><span class="d">${esc(r.d)}</span></li>`;
   const yesV=VARS.filter(v=>S.v[v.id]===true),noV=VARS.filter(v=>S.v[v.id]===false);
   const repl=yesV.map(v=>v.replaces).filter(Boolean);
   const yesB=BASE.filter(r=>!S.off.includes(r.id)&&!repl.includes(r.id)),noB=BASE.filter(r=>S.off.includes(r.id)&&!repl.includes(r.id));
   $('#doc').innerHTML=`<header><div><h2>Zasady gry w Makao</h2><div class="meta">Ustalone ${today()}${names.length?' · grają: '+names.map(esc).join(', '):''}</div></div>
    <div class="cards" aria-hidden="true">${['KH','QS','AD'].map(card).join('')}</div></header>
    <div class="setup"><div><b>Karty na start</b><span>${esc(S.cards)}</span></div><div><b>Talie</b><span>${LBL.decks[S.decks]||''}</span></div><div><b>Koniec rozdania</b><span>${LBL.end[S.end]||''}</span></div><div><b>Gdy talia się skończy</b><span>${LBL.empty[S.empty]||''}</span></div></div>
-   <h3>Zasady podstawowe</h3><ol class="sl">${yesB.map(item).join('')||'<li>Brak</li>'}</ol>
+   <h3>Zasady podstawowe</h3><ol class="sl base">${yesB.map(item).join('')||'<li>Brak</li>'}</ol>
    <h3>Wariacje, z którymi gramy</h3><ol class="sl">${yesV.map(item).join('')||'<li><b>Żadnych – gramy na podstawowych zasadach</b></li>'}</ol>
    ${left.length?`<h3>Do ustalenia</h3><ul class="sl no">${left.map(v=>`<li><b style="text-decoration:none">${esc(v.t)}</b></li>`).join('')}</ul>`:''}
-   ${no&&(noB.length||noV.length)?`<h3>Nie gramy z tym</h3><ul class="sl no">${noB.concat(noV).map(r=>`<li><b>${esc(r.t)}</b></li>`).join('')}</ul>`:''}
-   <div class="sign">${(names.length?names:['Gracz','Gracz','Gracz']).map(n=>`<div>${esc(n)}</div>`).join('')}</div>`;
+   <div class="sign">${(names.length?names:['Gracz','Gracz','Gracz']).map(n=>`<div>${esc(n)}</div>`).join('')}</div>
+   ${no&&(noB.length||noV.length)?`<div class="rej"><h3>Nie gramy z tym</h3><ul class="sl no">${noB.concat(noV).map(r=>`<li><b>${esc(r.t)}</b></li>`).join('')}</ul></div>`:''}`;
 };
-$('#withEx').addEventListener('change',renderSum);$('#withNo').addEventListener('change',renderSum);
+$('#withNo').addEventListener('change',renderSum);
 $('#print').addEventListener('click',()=>{try{window.print()}catch(e){toast('Użyj Ctrl+P, żeby wydrukować')}});
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2200)};
 $('#copy').addEventListener('click',async()=>{const url=location.href.split(/[?#]/)[0]+'?z='+pack()+'#podsumowanie';
