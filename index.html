@@ -123,6 +123,21 @@ button:hover{border-color:var(--mute)}
 .coffee{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 20px;margin-top:36px;padding-top:24px;border-top:1px solid var(--line);text-align:center}
 .coffee p{margin:0;color:var(--mute)}
 .coffee img{display:block;height:60px;width:217px}
+.howto{color:#fff;font-weight:600;font-size:14px;text-underline-offset:3px;white-space:nowrap}
+.howto.on{text-decoration-thickness:3px}
+.newbie{display:inline-block;margin-top:14px;font-weight:600;color:var(--red);text-underline-offset:3px}
+@media(prefers-color-scheme:dark){.newbie{color:#ff8a9c}}
+:root[data-theme=dark] .newbie{color:#ff8a9c}:root[data-theme=light] .newbie{color:var(--red)}
+.guide>section{margin-top:40px}
+.guide>section>h3{font-size:28px;margin-bottom:8px;display:flex;align-items:center;gap:12px}
+.guide>section>h3 .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font:700 15px Inter,system-ui,sans-serif;display:grid;place-content:center}
+.guide>section>p{max-width:68ch}
+.gr{padding:16px 0;border-bottom:1px solid var(--line)}
+.gr:first-of-type{border-top:1px solid var(--line);margin-top:14px}
+.gr h4{font:700 17px/1.3 Inter,system-ui,sans-serif;margin:0 0 2px}
+.cheat{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:18px 12px;margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.cheat div{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-size:14px;line-height:1.3}
+.cheat b{display:block}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.on{opacity:1}
 footer{max-width:960px;margin:auto;padding:0 max(5vw,16px) 40px;font-size:13px;color:var(--mute)}
@@ -150,6 +165,7 @@ footer{max-width:960px;margin:auto;padding:0 max(5vw,16px) 40px;font-size:13px;c
     <li><a href="#wariacje" data-v="wariacje">3. Wariacje</a></li>
     <li><a href="#podsumowanie" data-v="podsumowanie">4. Podsumowanie</a></li>
   </ol>
+  <a class="howto" href="#jak-grac" id="howto">Jak się gra?</a>
 </div></div>
 
 <main>
@@ -158,6 +174,7 @@ footer{max-width:960px;margin:auto;padding:0 max(5vw,16px) 40px;font-size:13px;c
     <div>
       <h1>Zanim ktoś rzuci króla pik, ustalcie zasady</h1>
       <p class="lead">Przeklikajcie razem zasady podstawowe i każdą wariację. Na końcu dostaniecie kartkę z ustaleniami do wydruku albo zapisania jako PDF.</p>
+      <a class="newbie" href="#jak-grac">Ktoś gra pierwszy raz? Tu wyjaśniamy, jak się gra w Makao →</a>
     </div>
     <div class="fan" id="fan" aria-hidden="true"></div>
   </div>
@@ -208,6 +225,12 @@ footer{max-width:960px;margin:auto;padding:0 max(5vw,16px) 40px;font-size:13px;c
   <div class="bar noprint"><a class="btn" href="#wariacje">← Wróć do wariacji</a><button type="button" id="reset">Zacznij od nowa</button></div>
   <div class="coffee noprint"><p>Obyło się bez kłótni? Możesz postawić autorowi kawę.</p>
     <a href="https://www.buymeacoffee.com/ultcyber" target="_blank" rel="noopener"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-red.png" alt="Buy Me a Coffee" width="217" height="60"></a></div>
+</section>
+<section class="view" id="v-jak-grac">
+  <h2>Jak się gra w Makao</h2>
+  <p class="lead">Dla tych, którzy siadają do stołu pierwszy raz. Opisujemy najpopularniejszą wersję: te same zasady podstawowe, które potem razem zatwierdzacie. Prawie każdy stół gra trochę inaczej, i właśnie od tego jest reszta tej strony.</p>
+  <div class="guide" id="guide"></div>
+  <div class="bar"><a class="btn" href="#start">← Strona główna</a><a class="btn pri" href="#start">Już wiem – ustalamy zasady →</a></div>
 </section>
 </main>
 <footer class="noprint">Ustalenia zapisują się w tej przeglądarce. W oknie drukowania wybierz „Zapisz jako PDF”, żeby mieć plik.</footer>
@@ -279,6 +302,23 @@ const beat=b=>{
   return `<div class="beat${b.bad?' bad':''}"><div class="who">${esc(b.p)}</div><div class="cards">${c}</div>${b.say?`<div class="say">${esc(b.say)}</div>`:''}<div class="cap">${esc(b.n||'')}</div></div>`;
 };
 const exHtml=ex=>`<div class="ex">${ex.map(beat).join('<span class="arr" aria-hidden="true">→</span>')}</div>`;
+
+/* jak grać */
+const G=[
+ {h:'Cel gry',p:['Wygrywa ten, kto pierwszy pozbędzie się wszystkich kart z ręki. Grać mogą 2–6 osoby; przy większej grupie przyda się druga talia.']},
+ {h:'Przygotowanie',p:['Potrzebna jest zwykła talia 52 kart, bez jokerów. Każdy dostaje po 5 kart (czasem gra się na 6 albo 7). Jedną kartę odkrywa się na środek stołu – od niej zaczyna się stos. Reszta leży zakryta obok: to talia, z której się dobiera.','Gra idzie zgodnie z ruchem wskazówek zegara. Zaczyna osoba po lewej stronie rozdającego.'],ex:[{p:'Ty',play:['X','X','X','X','X'],n:'5 kart w ręce'},{p:'Talia',play:['X'],n:'do dobierania'},{pile:'7H'}]},
+ {h:'Twój ruch',p:['W swojej kolejce kładziesz na stos jedną kartę albo dobierasz jedną z talii. Potem ruch ma następna osoba.'],r:['kolor','dobierz','dobmimo']},
+ {h:'Karty funkcyjne – ściągawka',p:['Większość kart to zwykłe karty. Te poniżej coś robią – o każdej więcej niżej. Pozostałe króle (trefl i karo) są zwykłe.'],cheat:[['2S','Dwójka','następny bierze 2'],['3D','Trójka','następny bierze 3'],['4C','Czwórka','następny czeka kolejkę'],['JH','Walet','żąda wartości'],['QS','Dama','na wszystko'],['KH','Król kier','następny bierze 5'],['KS','Król pik','poprzedni bierze 5'],['AD','As','zmienia kolor']]},
+ {h:'Karty karne',p:['Dwójki, trójki, czwórki i dwa „wojenne” króle karzą innych graczy. Karę można odbić podobną kartą – wtedy przechodzi dalej i rośnie.'],r:['dwojka','trojka','czworka','odbijanie','krolkier','krolpik','krolodbijanie']},
+ {h:'Walet żąda',r:['walet','waletniefunk','waletstol']},
+ {h:'Dama i as',r:['dama','as','asnaas']},
+ {h:'Makao i koniec gry',r:['makao','pomakale'],p2:['Gdy skończy się talia, tasuje się stos (bez górnej karty) i gra toczy się dalej. Można grać do pierwszego zwycięzcy albo do końca – wtedy przegrywa ten, kto został ostatni z kartami.']},
+ {h:'A teraz – ustalcie, jak gracie u siebie',p:['Prawie przy każdym stole coś się różni: czy dama ratuje przed karą, czy można kłaść kilka kart naraz, czy da się skończyć dwójką. Przeklikajcie zasady i wariacje razem, zanim padnie pierwsza karta – oszczędzicie sobie kłótni.']}
+];
+$('#guide').innerHTML=G.map((g,i)=>`<section><h3><span class="n">${i+1}</span>${esc(g.h)}</h3>${(g.p||[]).map(t=>`<p>${esc(t)}</p>`).join('')}${g.ex?exHtml(g.ex):''}
+ ${g.cheat?`<div class="cheat">${g.cheat.map(([c,a,b])=>`<div>${card(c)}<span><b>${a}</b>${b}</span></div>`).join('')}</div>`:''}
+ ${(g.r||[]).map(id=>{const r=BASE.find(x=>x.id===id);return `<div class="gr"><h4>${esc(r.t)}</h4><p class="d">${esc(r.d)}</p>${exHtml(r.ex)}</div>`}).join('')}
+ ${(g.p2||[]).map(t=>`<p style="margin-top:14px">${esc(t)}</p>`).join('')}</section>`).join('');
 
 /* stan */
 const KEY='makao-zasady-v1';
@@ -382,8 +422,8 @@ const updSaved=()=>{const n=answered(),has=n||S.off.length||S.players||S.cards!=
   $('#saved').hidden=!has;$('#savedInfo').textContent=has?`Zapisane ustalenia: ${n} z ${VARS.length} wariacji`:''};
 
 /* nawigacja */
-const VIEWS=['start','podstawy','wariacje','podsumowanie'];
-const updSteps=()=>{const cur=(location.hash.slice(1)||'start');document.querySelectorAll('#steps a').forEach(a=>a.classList.toggle('on',a.dataset.v===cur))};
+const VIEWS=['start','podstawy','wariacje','podsumowanie','jak-grac'];
+const updSteps=()=>{const cur=(location.hash.slice(1)||'start');document.querySelectorAll('#steps a').forEach(a=>a.classList.toggle('on',a.dataset.v===cur));$('#howto').classList.toggle('on',cur==='jak-grac')};
 const route=()=>{let v=location.hash.slice(1);if(!VIEWS.includes(v))v='start';
   VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
   if(v==='start')updSaved();
